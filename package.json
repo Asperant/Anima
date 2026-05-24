@@ -1,0 +1,38 @@
+{
+  "name": "anima",
+  "version": "1.0.0",
+  "description": "Adaptive self-awareness experience — combines user answers, response timing, answer-change behavior, and optional on-device face signal reading to generate a personalized non-clinical profile.",
+  "author": "Asrin",
+  "license": "MIT",
+  "keywords": ["react", "face-api", "adaptive-testing", "self-awareness", "ollama", "local-ai"],
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:app": "vite",
+    "dev:server": "cd server && npm run dev",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "start:prod": "npm run build && cd server && npm start",
+    "start:server": "cd server && npm start"
+  },
+  "dependencies": {
+    "face-api.js": "^0.22.2",
+    "firebase": "^12.12.1",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "react-router-dom": "^7.14.2",
+    "recharts": "^3.8.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^10.2.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.5.0",
+    "vite": "^8.0.10"
+  }
+}
