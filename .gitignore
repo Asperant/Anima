@@ -44,3 +44,6 @@ AGENTS.md
 
 # Temporary files
 *.tmp
+
+# Generated per-session exhibition QR code
+public/qr.png
