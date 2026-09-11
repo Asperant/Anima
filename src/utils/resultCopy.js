@@ -62,33 +62,6 @@ function softenAbsoluteLanguage(text) {
   return normalizeText(cleaned)
 }
 
-const TAG_LABELS = {
-  oncelik_tercihi: 'önceliklerini tartarak belirleme',
-  oncelik_hiyerarsisi: 'neyin önce geleceğini sıraya koyma',
-  analitik: 'durumu kısa bir iç değerlendirmeden geçirme',
-  gozlemci: 'önce ortamı okuma',
-  temkinli: 'adım atmadan önce alan açma',
-  dogrudan_iletisim: 'daha açık ifade etme',
-  netlik_arayan: 'netlik arama',
-  alan_koruyan: 'kendi alanını koruma',
-  uyumlanan: 'ortama uyum sağlama',
-  destek_arayan: 'destek sinyali arama',
-  hizli_eylem: 'hızlı adım atma',
-  sezgisel: 'ilk izlenimi dikkate alma',
-  destekleyici: 'karşı tarafı destekleme',
-  yumusatici: 'gerilimi yumuşatma',
-  ic_kontrol: 'kısa bir iç kontrol yapma',
-  yeniden_tartma: 'kararı yeniden tartma',
-  risk_tartma: 'riski tartarak ilerleme',
-}
-
-function mapTagLabel(tag) {
-  if (!tag || typeof tag !== 'string') return ''
-  if (TAG_LABELS[tag]) return TAG_LABELS[tag]
-  const cleaned = tag.replaceAll('_', ' ').trim()
-  return cleaned === tag ? '' : cleaned
-}
-
 const AXIS_INTERPRETATIONS = {
   dusunme_tarzi: {
     high: 'kararları kısa bir iç değerlendirmeden geçirme',
@@ -126,13 +99,6 @@ function toPercent(score, fallback = 52) {
   return Math.round(parsed * 100)
 }
 
-function toShortLabelList(items, key) {
-  return (Array.isArray(items) ? items : [])
-    .map((item) => normalizeText(item?.[key] || '').replaceAll('_', ' '))
-    .filter(Boolean)
-    .slice(0, 4)
-}
-
 function inferCameraMode(evidencePackage) {
   const detailedSignalSummary = evidencePackage?.signalSummary || {}
   const faceAnswerUyum = detailedSignalSummary?.faceAnswerUyum || {}
@@ -158,20 +124,6 @@ function getAxisInterpretation(axis) {
 function toTurkishTitleCase(text) {
   if (!text) return ''
   return text.split(' ').map((w) => w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1)).join(' ')
-}
-
-function getComparisonDirectionText(comparison) {
-  const axisLabel = toTurkishTitleCase(normalizeText(comparison?.mostDifferentAxisLabel || 'genel yön'))
-  if (comparison?.available !== true) {
-    return `${axisLabel} için demo referansı kullanılıyor`
-  }
-  if (comparison?.direction === 'above') {
-    return `${axisLabel} tarafında ortalamanın üzerinde`
-  }
-  if (comparison?.direction === 'below') {
-    return `${axisLabel} tarafında ortalamanın altında`
-  }
-  return `${axisLabel} tarafında ortalamaya yakın`
 }
 
 function buildNaturalEvidenceSummary(evidencePackage) {
@@ -543,7 +495,7 @@ function buildDeterministicProductInsight(base) {
   const modeDesc = `Bu testte özellikle ${topAxis.label ? topAxis.label.toLocaleLowerCase('tr-TR') : 'belirli'} bir eğilimin öne çıkıyor.`
 
   const avgReactionMs = base?.evidence?.averageReactionMs || 2000
-  let averageReactionLabel = "Tepki süresi verisi bu testte sınırlı kaldı."
+  let averageReactionLabel
   if (avgReactionMs < 1500) averageReactionLabel = "Yanıtların çoğunlukla hızlı bir ilk yönelimle ilerledi."
   else if (avgReactionMs > 3500) averageReactionLabel = "Bazı sorularda kararını vermeden önce daha uzun düşündün."
   else averageReactionLabel = "Yanıtların genelde kısa bir tartma alanından sonra şekillendi."

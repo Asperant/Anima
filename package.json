@@ -1,9 +1,17 @@
 {
   "name": "anima",
   "version": "1.0.0",
+  "private": true,
   "description": "Adaptive self-awareness experience — combines user answers, response timing, answer-change behavior, and optional on-device face signal reading to generate a personalized non-clinical profile.",
   "author": "Asrin",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Asperant/Anima.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "keywords": ["react", "face-api", "adaptive-testing", "self-awareness", "ollama", "local-ai"],
   "type": "module",
   "scripts": {

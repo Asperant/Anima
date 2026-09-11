@@ -102,6 +102,16 @@ npm run start:prod
 # → builds frontend + starts server at http://localhost:8787
 ```
 
+### 6. Exhibition mode (Cloudflare tunnel + QR code)
+
+For stand/event deployment, expose the local build over a public Cloudflare tunnel and generate a scannable QR code automatically:
+
+```bash
+./start-cloudflare-tunnel.sh
+```
+
+Requires [`cloudflared`](https://github.com/cloudflare/cloudflared) and `qrencode` on PATH. It builds the frontend, starts the server, opens a tunnel, and writes the QR code to `dist/qr.png`.
+
 ## 📁 Project Structure
 
 ```
