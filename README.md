@@ -1,22 +1,45 @@
+<div align="center">
+
 # Anima
 
-**Adaptive self-awareness experience** that combines user answers, response timing, answer-change behavior, and optional on-device face signal reading to generate a personalized, non-clinical profile.
+**Adaptive self-awareness experience** that reads *how* you answer, not just *what* you answer.
 
-Built as a stand/exhibition-ready progressive web app with local AI support.
+Combines question responses, reaction timing, answer-change behavior, and optional on-device face signal reading to generate a personalized, non-clinical profile — built as a stand/exhibition-ready progressive web app with local AI support.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Node](https://img.shields.io/badge/node-%E2%89%A518-339933?logo=node.js&logoColor=white)](package.json)
+[![React](https://img.shields.io/badge/react-19-61DAFB?logo=react&logoColor=101010)](package.json)
+[![Vite](https://img.shields.io/badge/vite-8-646CFF?logo=vite&logoColor=white)](package.json)
+[![face-api.js](https://img.shields.io/badge/face--api.js-on--device-orange)](https://github.com/justadudewhohacks/face-api.js)
+[![Ollama](https://img.shields.io/badge/AI-Ollama%20(local)-black?logo=ollama&logoColor=white)](https://ollama.ai)
+
+</div>
 
 ---
+
+## Table of Contents
+
+- [Key Features](#-key-features)
+- [Architecture](#-architecture)
+- [User Flow](#-user-flow)
+- [Getting Started](#-getting-started)
+- [Project Structure](#-project-structure)
+- [Tech Stack](#-tech-stack)
+- [Privacy](#-privacy)
+- [Documentation](#-documentation)
+- [License](#-license)
 
 ## ✨ Key Features
 
 | Feature | Description |
-|---------|-------------|
-| **Adaptive Question Routing** | First answers shape the second-round question set — no two sessions are identical |
-| **6-Layer Signal Reading** | Answer choices, reaction time, answer changes, face expression, emotion intensity, and face-answer alignment |
-| **On-Device Face Analysis** | `face-api.js` runs entirely in-browser; no image data leaves the device |
-| **Local AI Result Enrichment** | Ollama-backed backend generates personalized result text via a job queue |
-| **Graceful Fallback** | If the AI server is unavailable, deterministic local copy takes over seamlessly |
-| **Live Exhibition Dashboard** | Real-time anonymous statistics display for stand/event deployment |
-| **Anonymous by Design** | Only anonymized axis scores are stored; no personal data collected |
+|---|---|
+| 🔀 **Adaptive Question Routing** | First answers shape the second-round question set — no two sessions are identical |
+| 🎯 **6-Layer Signal Reading** | Answer choices, reaction time, answer changes, face expression, emotion intensity, and face-answer alignment |
+| 📷 **On-Device Face Analysis** | `face-api.js` runs entirely in-browser; no image data ever leaves the device |
+| 🧠 **Local AI Result Enrichment** | Ollama-backed backend generates personalized result text via a job queue |
+| 🛟 **Graceful Fallback** | If the AI server is unavailable, deterministic local copy takes over seamlessly |
+| 📊 **Live Exhibition Dashboard** | Real-time anonymous statistics display for stand/event deployment |
+| 🕶️ **Anonymous by Design** | Only anonymized axis scores are stored; no personal data collected |
 
 ## 🏗️ Architecture
 
@@ -43,6 +66,8 @@ Built as a stand/exhibition-ready progressive web app with local AI support.
               └─────────────┘
 ```
 
+Everything that can run without a network call does — question routing, scoring, and result copy all have local, deterministic implementations. Ollama only *enriches* the result; it is never a hard dependency.
+
 ## 🖥️ User Flow
 
 1. **Home** — Select gender and age range
@@ -62,8 +87,8 @@ Built as a stand/exhibition-ready progressive web app with local AI support.
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/<your-username>/anima.git
-cd anima
+git clone https://github.com/Asperant/Anima.git
+cd Anima
 npm install
 cd server && npm install && cd ..
 ```
@@ -139,7 +164,7 @@ docs/
 ## 🔧 Tech Stack
 
 | Layer | Technology |
-|-------|-----------|
+|---|---|
 | Frontend | React 19, React Router 7, Vite 8 |
 | Styling | Vanilla CSS with glassmorphism and micro-animations |
 | Face Analysis | face-api.js (TinyFaceDetector + FaceExpression) |
@@ -164,4 +189,4 @@ docs/
 
 ## 📄 License
 
-[MIT](LICENSE)
+Released under the [MIT License](LICENSE).
